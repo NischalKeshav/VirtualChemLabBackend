@@ -1,0 +1,25 @@
+# backend/.gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+.env
+.env.*.local
+.venv/
+venv/
+pip-wheel-metadata/
+*.egg-info/
+
+# Byte-compiled / build
+build/
+dist/
+
+# Logs
+logs/
+*.log
+
+# VS Code
+.vscode/
