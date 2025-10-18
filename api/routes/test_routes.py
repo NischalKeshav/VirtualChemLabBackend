@@ -1,4 +1,5 @@
-import os, json
+import os
+import json
 from flask import Blueprint, jsonify, current_app
 
 bp = Blueprint("test_routes", __name__)
@@ -19,3 +20,11 @@ def test(sample, reagent):
     sample_rules = REACTIONS.get(sample, {})
     res = sample_rules.get(reagent, {"result": "no reaction", "evidence": ""})
     return jsonify(res)
+
+@bp.route("/labinterface", methods=["GET"])
+def lab_interface():
+    return jsonify({
+        "message": "Lab interface API endpoint",
+        "status": "active",
+        "available_reagents": list(set(reagent for sample_rules in REACTIONS.values() for reagent in sample_rules.keys()))
+    })
